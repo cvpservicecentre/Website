@@ -54,3 +54,9 @@ Import the GitHub repo in Vercel, Framework "Other", leave build settings empty,
 ## Strictly free setup
 - Host: GitHub Pages (Settings > Pages > Deploy from branch > main / root) or Cloudflare Pages. Check their current terms for business sites.
 - Form: FormSubmit (free). Reviews: copied into content.js (free). No paid API is used.
+
+## Request form emails: Web3Forms (chosen)
+1. Go to web3forms.com, enter cvpservicecentre@gmail.com, and they email you a free access key.
+2. In `index.html` find `web3formsKey:""` (settings block near the bottom) and paste the key between the quotes.
+3. Commit to GitHub, wait for Vercel to redeploy, submit one test request, then check Gmail inbox and Spam.
+If `web3formsKey` is left empty the form falls back to FormSubmit, which needs a one-time activation email.

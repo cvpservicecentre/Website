@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#0a1633">
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<link rel="canonical" href="https://websitecvp.vercel.app/">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -172,6 +173,8 @@ footer a{color:#fff}
 .tcard p.open{display:block;-webkit-line-clamp:unset;overflow:visible}
 .more{align-self:flex-start;background:none;border:0;padding:0;color:var(--blue);font-weight:700;cursor:pointer}
 @media(prefers-color-scheme:dark){.more{color:var(--gold)}}
+footer .dev{flex-basis:100%;border-top:1px solid #24376b;padding-top:12px;font-size:.88rem;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+footer .dev a{font-weight:700;text-decoration:none;border-bottom:1px solid var(--gold)}
 </style>
 </head>
 <body>
@@ -233,6 +236,7 @@ footer a{color:#fff}
       <button class="btn blue" type="submit" id="submit">Submit request</button>
       <a class="btn wa" id="send" href="#" target="_blank" rel="noopener">Send on WhatsApp instead</a>
       <div id="msg" class="msg" role="status"></div>
+      <p class="note">We use your details only to contact you about this request.</p>
       <p class="note">Submit sends your request to our team by email. WhatsApp opens a ready message that you send yourself.</p>
     </aside>
   </form>
@@ -311,6 +315,9 @@ footer a{color:#fff}
 <footer><div class="wrap">
   <span>© <script>document.write(new Date().getFullYear())</script> CVP Service Centre (Laptop and Mobile Care), Anakapalle</span>
   <span><a href="tel:+917207282828">7207282828</a> · <a href="mailto:cvpservicecentre@gmail.com">cvpservicecentre@gmail.com</a></span>
+  <div class="dev"><span>Website by <strong style="color:#fff">Sai Kiran Kasireddy</strong></span>
+    <a href="https://www.instagram.com/saikirankasireddy" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://linkedin.com/in/saikirankasireddy" target="_blank" rel="noopener">LinkedIn</a></div>
 </div></footer>
 <nav class="mbar" aria-label="Quick contact"><a href="tel:+917207282828">Call</a><a href="https://wa.me/917207282828" target="_blank" rel="noopener">WhatsApp</a><a href="#visit">Directions</a></nav>
 <a class="wafloat" href="https://wa.me/917207282828" target="_blank" rel="noopener">WhatsApp us</a>
@@ -330,7 +337,9 @@ var CFG={
   plausibleDomain:"",   /* e.g. "cvpservicecentre.in" */
   umamiId:"",           /* Umami website ID */
   /* Keep false: live reviews need a paid-capable Google API account. Reviews come from content.js (free). */
-  liveGoogleReviews:false
+  liveGoogleReviews:false,
+  /* OPTIONAL free alternative to FormSubmit: get a free access key at web3forms.com (sent to your email) and paste it here. */
+  web3formsKey:""
 };
 var ISSUES={
  laptop:["Display replacement","Keyboard","Battery","Adapter / charger","DC jack","Hinge repair","SSD / HDD upgrade","RAM upgrade","Windows / OS install","Drivers / BIOS update","Cleaning and service","Not switching on"],
@@ -388,13 +397,14 @@ $("form").addEventListener("submit",function(e){
   var btn=$("submit");btn.disabled=true;btn.textContent=T("Sending...");
   var data={_subject:($("home").checked?"HOME SERVICE: ":"")+"New "+LABEL[dev]+" request from "+n,_template:"table",_captcha:"false",
     Name:n,Phone:p,Type:LABEL[dev],Items:k.join(", "),"Brand and model":$("model").value,Visit:$("when").value,"Home service":$("home").checked?"YES":"No",Address:$("addr").value,Notes:$("more").value};
-  fetch("https://formsubmit.co/ajax/"+CFG.email,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})
+  (function(){var url="https://formsubmit.co/ajax/"+CFG.email;if(CFG.web3formsKey){url="https://api.web3forms.com/submit";data.access_key=CFG.web3formsKey;data.subject=data._subject;data.from_name="CVP website"}
+  return fetch(url,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})})()
   .then(function(r){return r.json()})
   .then(function(j){
     if(j.success==="true"||j.success===true){show(lang==="te"?"ధన్యవాదాలు, "+n+". మీ అభ్యర్థన పంపబడింది. మేము "+p+" నంబర్‌కు త్వరలో సంప్రదిస్తాం.":"Thank you, "+n+". Your request is sent. We will contact you on "+p+" soon.","ok");track("request_submitted",{type:LABEL[dev],home:$("home").checked});$("form").reset();setWhen(false);setDev(dev)}
     else throw new Error(j.message||"failed");
   })
-  .catch(function(){show(T("Could not send right now. Please tap 'Send on WhatsApp instead' or call 7207282828."),"err")})
+  .catch(function(err){console.error("Form send failed:",err&&err.message||err);show(T("Could not send right now. Please tap 'Send on WhatsApp instead' or call 7207282828."),"err")})
   .then(function(){btn.disabled=false;btn.textContent=T("Submit request")});
 });
 document.querySelectorAll("[data-d]").forEach(function(b){b.addEventListener("click",function(){setDev(b.dataset.d)})});
@@ -510,7 +520,7 @@ var TE={
 "Please enter your name.":"దయచేసి మీ పేరు ఇవ్వండి.","Please enter a valid 10-digit mobile number.":"దయచేసి సరైన 10 అంకెల మొబైల్ నంబర్ ఇవ్వండి.",
 "Please tick at least one item, or use WhatsApp to describe the problem.":"కనీసం ఒకదాన్ని టిక్ చేయండి లేదా వాట్సాప్‌లో సమస్య వివరించండి.","Please enter your address for home service.":"హోమ్ సర్వీస్ కోసం చిరునామా ఇవ్వండి.",
 "Could not send right now. Please tap 'Send on WhatsApp instead' or call 7207282828.":"ఇప్పుడు పంపడం కుదరలేదు. దయచేసి ‘బదులుగా వాట్సాప్‌లో పంపండి’ నొక్కండి లేదా 7207282828కి కాల్ చేయండి.",
-"Read more":"ఇంకా చదవండి","Read less":"తక్కువ చూపించు","Google rating":"గూగుల్ రేటింగ్","reviews":"రివ్యూలు","View on Google":"గూగుల్‌లో చూడండి"
+"Website by":"వెబ్‌సైట్ రూపకర్త","We use your details only to contact you about this request.":"మీ వివరాలను ఈ అభ్యర్థనకు సంబంధించి సంప్రదించడానికి మాత్రమే ఉపయోగిస్తాం.","Read more":"ఇంకా చదవండి","Read less":"తక్కువ చూపించు","Google rating":"గూగుల్ రేటింగ్","reviews":"రివ్యూలు","View on Google":"గూగుల్‌లో చూడండి"
 };
 var PH={name:["Name","పేరు"],phone:["10-digit mobile number","10 అంకెల మొబైల్ నంబర్"],model:["e.g. Dell Inspiron, Redmi Note 11","ఉదా. Dell Inspiron, Redmi Note 11"],more:["e.g. fell in water, won't switch on","ఉదా. నీటిలో పడింది, ఆన్ కావడం లేదు"],addr:["House no., street, landmark","ఇంటి నంబర్, వీధి, ల్యాండ్‌మార్క్"]};
 var lang="en",orig=new WeakMap();
