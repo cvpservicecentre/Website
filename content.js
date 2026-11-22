@@ -59,7 +59,9 @@ window.SITE_CONTENT = {
     { name: "it's me yes!", photo: "", rating: 5, service: "Laptop cleaning and keyboard replacement",
       text: "Excellent service. The technician cleaned the cooling fan and processor, removed dust buildup, replaced the keyboard, reconnected the touchpad, and fully cleaned the laptop. The key sound issue was also fixed. Very happy with the repair after a long time." },
     { name: "Lokesh Kumar Kasireddy", photo: "images/testimonials/lokesh.png", rating: 5, service: "Dell Inspiron laptop repair",
-      text: "My Dell Inspiron N5050 was restarting again and again, so I visited CVP Service Centre after seeing their good Google reviews and ratings. They checked the laptop, found the problem, and fixed it very quickly. The service was good and the price was also reasonable. Happy with their service and definitely recommend them." }
+      text: "My Dell Inspiron N5050 was restarting again and again, so I visited CVP Service Centre after seeing their good Google reviews and ratings. They checked the laptop, found the problem, and fixed it very quickly. The service was good and the price was also reasonable. Happy with their service and definitely recommend them." },
+    { name: "Naveen Kumar Kotni", photo: "images/testimonials/naveen.png", rating: 5, service: "Mobile and laptop service",
+      text: "Very good laptop and mobile repair service. Quick response, fair price, and quality work. Satisfied with the service." }
   ],
 
   /* Instagram carousel. Add one line per post.
