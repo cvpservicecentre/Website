@@ -8,6 +8,8 @@
 <meta name="theme-color" content="#0a1633">
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="CVP Service">
 <link rel="canonical" href="https://cvpservicecentre.vercel.app/">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -183,6 +185,23 @@ footer .dev a{font-weight:700;text-decoration:none;border-bottom:1px solid var(-
 .stbox{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
 .stbox input{flex:1 1 220px;padding:13px;border-radius:8px;border:2px solid var(--line);background:var(--paper)}
 #stOut{font-weight:700;padding:14px 16px;border-radius:10px;background:var(--card);border:2px solid var(--gold)}
+.pgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 16px 16px 52px;position:relative;font-weight:600}
+.pcard::before{content:"✓";position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-weight:900}
+.rt{margin-top:20px;display:grid;gap:8px;max-width:620px}
+.rt div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:6px 0}
+.spares{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.spare{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.spare img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.spare b{font-size:1.05rem}.spare small{color:var(--muted)}.spare .btn{margin-top:auto;padding:10px 14px}
+@media(max-width:560px){
+  header .wrap{gap:8px;padding:0 12px}
+  .brand img{height:34px;padding:3px 6px}
+  .brand b{font-size:.95rem;white-space:nowrap}
+  .brand small{display:none}
+  .lang{padding:4px 10px;font-size:.9rem}
+  header .btn.gold{padding:7px 10px!important;font-size:.9rem;white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -266,6 +285,19 @@ footer .dev a{font-weight:700;text-decoration:none;border-bottom:1px solid var(-
   </div>
 </div></section>
 
+<section id="promise"><div class="wrap">
+  <h2>Our promise</h2>
+  <div class="pgrid" id="promiseList"></div>
+  <p id="warrantyLine" class="sub" style="margin-top:18px" hidden></p>
+  <div class="rt" id="rtList" hidden></div>
+</div></section>
+
+<section id="spares" class="why" hidden><div class="wrap">
+  <h2>Spares and accessories</h2>
+  <p class="sub">Tell us the model and we will confirm availability and price.</p>
+  <div class="spares" id="spareList"></div>
+</div></section>
+
 <section id="prices" hidden><div class="wrap">
   <h2>Starting prices</h2>
   <p class="sub" id="priceNote">Final price after we check your device. No Fix, No Pay.</p>
@@ -274,8 +306,9 @@ footer .dev a{font-weight:700;text-decoration:none;border-bottom:1px solid var(-
 
 <section id="status" class="why" hidden><div class="wrap">
   <h2>Check repair status</h2>
-  <p class="sub">Enter the token from your repair slip.</p>
-  <div class="stbox"><input id="stTok" placeholder="e.g. CVP-1042" autocomplete="off"><button class="btn blue" id="stBtn" type="button">Check</button></div>
+  <p class="sub">Enter your token and phone number.</p>
+  <div class="stbox"><input id="stTok" placeholder="Token, e.g. CVP-1001" autocomplete="off"><input id="stPh" type="tel" inputmode="numeric" placeholder="Phone number" autocomplete="tel"><button class="btn blue" id="stBtn" type="button">Check</button></div>
+  <p class="note" id="stHint" hidden>Sample data: try token CVP-1001 with phone ending 4321.</p>
   <div id="stOut" hidden role="status"></div>
 </div></section>
 
@@ -328,6 +361,7 @@ footer .dev a{font-weight:700;text-decoration:none;border-bottom:1px solid var(-
       <dt>WhatsApp / Call</dt><dd><a href="tel:+917207282828">7207282828</a></dd>
       <dt>Email</dt><dd><a href="mailto:cvpservicecentre@gmail.com">cvpservicecentre@gmail.com</a></dd>
       <dt>Instagram</dt><dd><a href="https://instagram.com/cvp_service_centre" target="_blank" rel="noopener">@cvp_service_centre</a></dd>
+      <dt>Areas we serve</dt><dd id="areasDd">Anakapalle</dd>
       <dt>Home service</dt><dd>Premium home service available. Call or WhatsApp to book.</dd>
       <dt>Hours</dt><dd>Mon to Sat: 9:00 AM to 9:00 PM, Sunday holiday</dd>
     </dl>
@@ -549,9 +583,9 @@ var TE={
 "Please enter your name.":"దయచేసి మీ పేరు ఇవ్వండి.","Please enter a valid 10-digit mobile number.":"దయచేసి సరైన 10 అంకెల మొబైల్ నంబర్ ఇవ్వండి.",
 "Please tick at least one item, or use WhatsApp to describe the problem.":"కనీసం ఒకదాన్ని టిక్ చేయండి లేదా వాట్సాప్‌లో సమస్య వివరించండి.","Please enter your address for home service.":"హోమ్ సర్వీస్ కోసం చిరునామా ఇవ్వండి.",
 "Could not send right now. Please tap 'Send on WhatsApp instead' or call 7207282828.":"ఇప్పుడు పంపడం కుదరలేదు. దయచేసి ‘బదులుగా వాట్సాప్‌లో పంపండి’ నొక్కండి లేదా 7207282828కి కాల్ చేయండి.",
-"Website by":"వెబ్‌సైట్ రూపకర్త","We use your details only to contact you about this request.":"మీ వివరాలను ఈ అభ్యర్థనకు సంబంధించి సంప్రదించడానికి మాత్రమే ఉపయోగిస్తాం.","Starting prices":"ప్రారంభ ధరలు","Final price after we check your device. No Fix, No Pay.":"మీ డివైస్ చెక్ చేసిన తర్వాత తుది ధర. బాగు కాకపోతే, డబ్బు లేదు.","from":"నుండి","Check repair status":"రిపేర్ స్థితి చూడండి","Enter the token from your repair slip.":"మీ రిపేర్ స్లిప్‌లోని టోకెన్ ఇవ్వండి.","Check":"చూడండి","Brands we repair":"మేము రిపేర్ చేసే బ్రాండ్లు","Read more":"ఇంకా చదవండి","Read less":"తక్కువ చూపించు","Google rating":"గూగుల్ రేటింగ్","reviews":"రివ్యూలు","View on Google":"గూగుల్‌లో చూడండి"
+"Website by":"వెబ్‌సైట్ రూపకర్త","We use your details only to contact you about this request.":"మీ వివరాలను ఈ అభ్యర్థనకు సంబంధించి సంప్రదించడానికి మాత్రమే ఉపయోగిస్తాం.","Starting prices":"ప్రారంభ ధరలు","Final price after we check your device. No Fix, No Pay.":"మీ డివైస్ చెక్ చేసిన తర్వాత తుది ధర. బాగు కాకపోతే, డబ్బు లేదు.","from":"నుండి","Check repair status":"రిపేర్ స్థితి చూడండి","Enter the token from your repair slip.":"మీ రిపేర్ స్లిప్‌లోని టోకెన్ ఇవ్వండి.","Check":"చూడండి","Brands we repair":"మేము రిపేర్ చేసే బ్రాండ్లు","Our promise":"మా హామీ","No Fix, No Pay: if we cannot repair your device, you do not pay for the repair.":"బాగు కాకపోతే, డబ్బు లేదు: మేము మీ డివైస్‌ను రిపేర్ చేయలేకపోతే, రిపేర్ ఛార్జీ చెల్లించనవసరం లేదు.","We check your device and explain the problem and the cost before we start.":"మేము ప్రారంభించే ముందు మీ డివైస్‌ను పరీక్షించి, సమస్యను మరియు ఖర్చును వివరిస్తాం.","Genuine parts for displays, batteries, chargers and other replacements.":"డిస్‌ప్లేలు, బ్యాటరీలు, ఛార్జర్లు మరియు ఇతర మార్పులకు అసలైన భాగాలు.","Typical repair times":"సాధారణ రిపేర్ సమయాలు","Spares and accessories":"స్పేర్స్ మరియు యాక్సెసరీలు","Tell us the model and we will confirm availability and price.":"మోడల్ చెప్పండి, లభ్యత మరియు ధర నిర్ధారిస్తాం.","Ask for price":"ధర అడగండి","Laptop batteries":"ల్యాప్‌టాప్ బ్యాటరీలు","Laptop chargers / adapters":"ల్యాప్‌టాప్ ఛార్జర్లు / అడాప్టర్లు","Laptop screens":"ల్యాప్‌టాప్ స్క్రీన్లు","Laptop keyboards":"ల్యాప్‌టాప్ కీబోర్డులు","SSD and RAM":"SSD మరియు RAM","Mobile screens":"మొబైల్ స్క్రీన్లు","Mobile batteries":"మొబైల్ బ్యాటరీలు","Enter your token and phone number.":"టోకెన్ మరియు ఫోన్ నంబర్ ఇవ్వండి.","Areas we serve":"సేవ అందించే ప్రాంతాలు","Anakapalle":"అనకాపల్లి","Read more":"ఇంకా చదవండి","Read less":"తక్కువ చూపించు","Google rating":"గూగుల్ రేటింగ్","reviews":"రివ్యూలు","View on Google":"గూగుల్‌లో చూడండి"
 };
-var PH={name:["Name","పేరు"],phone:["10-digit mobile number","10 అంకెల మొబైల్ నంబర్"],model:["e.g. Dell Inspiron, Redmi Note 11","ఉదా. Dell Inspiron, Redmi Note 11"],more:["e.g. fell in water, won't switch on","ఉదా. నీటిలో పడింది, ఆన్ కావడం లేదు"],addr:["House no., street, landmark","ఇంటి నంబర్, వీధి, ల్యాండ్‌మార్క్"]};
+var PH={stTok:["Token, e.g. CVP-1001","టోకెన్, ఉదా. CVP-1001"],stPh:["Phone number","ఫోన్ నంబర్"],name:["Name","పేరు"],phone:["10-digit mobile number","10 అంకెల మొబైల్ నంబర్"],model:["e.g. Dell Inspiron, Redmi Note 11","ఉదా. Dell Inspiron, Redmi Note 11"],more:["e.g. fell in water, won't switch on","ఉదా. నీటిలో పడింది, ఆన్ కావడం లేదు"],addr:["House no., street, landmark","ఇంటి నంబర్, వీధి, ల్యాండ్‌మార్క్"]};
 var lang="en",orig=new WeakMap();
 function T(s){return lang==="te"&&TE[s]?TE[s]:s}
 function applyLang(){
@@ -665,19 +699,42 @@ function parseCSV(t){
     else if(c==="\n"){r.push(f);rows.push(r);r=[];f=""}
     else if(c!=="\r")f+=c}
   if(f!==""||r.length){r.push(f);rows.push(r)}return rows}
-if(C.statusSheetCsv){
-  $("status").hidden=false;
-  $("stBtn").addEventListener("click",function(){
-    var tok=$("stTok").value.trim().toLowerCase(),out=$("stOut");if(!tok)return;
-    out.hidden=false;out.textContent="...";
-    fetch(C.statusSheetCsv,{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
-      var rows=parseCSV(t).slice(1),hit=null;
-      rows.forEach(function(r){if((r[0]||"").trim().toLowerCase()===tok)hit=r});
-      if(hit){out.textContent=(hit[1]||"")+(hit[2]?" · "+hit[2]:"");track("status_check",{found:true})}
-      else{out.textContent=lang==="te"?"ఆ టోకెన్ దొరకలేదు. దయచేసి 7207282828కి కాల్ చేయండి.":"We could not find that token. Please call 7207282828.";track("status_check",{found:false})}
+var DEMO_CSV="token,last4,status,note\nCVP-1001,4321,Received,We have received your device\nCVP-1002,7788,In repair,Waiting for the part to arrive\nCVP-1003,2468,Ready,Please collect between 9 AM and 9 PM";
+if(C.statusSheetCsv||C.statusDemo){
+  $("status").hidden=false;if(!C.statusSheetCsv)$("stHint").hidden=false;
+  var doCheck=function(){
+    var tok=$("stTok").value.trim().toLowerCase(),dg=$("stPh").value.replace(/\D/g,""),out=$("stOut");out.hidden=false;
+    if(!tok||dg.length<4){out.textContent=T("Enter your token and phone number.");return}
+    var l4=dg.slice(-4);out.textContent="...";
+    var src=C.statusSheetCsv?fetch(C.statusSheetCsv,{cache:"no-store"}).then(function(r){return r.text()}):Promise.resolve(DEMO_CSV);
+    src.then(function(t){
+      var hit=null;parseCSV(t).slice(1).forEach(function(r){
+        if((r[0]||"").trim().toLowerCase()===tok&&("0000"+(r[1]||"").trim()).slice(-4)===l4)hit=r});
+      if(hit){out.textContent=(hit[2]||"")+(hit[3]?" · "+hit[3]:"");track("status_check",{found:true})}
+      else{out.textContent=lang==="te"?"వివరాలు సరిపోలలేదు. దయచేసి 7207282828కి కాల్ చేయండి.":"We could not match those details. Please call 7207282828.";track("status_check",{found:false})}
     }).catch(function(){out.textContent=lang==="te"?"ఇప్పుడు చూడలేకపోయాం. దయచేసి 7207282828కి కాల్ చేయండి.":"Could not check right now. Please call 7207282828."});
-  });
-  $("stTok").addEventListener("keydown",function(e){if(e.key==="Enter")$("stBtn").click()});
+  };
+  $("stBtn").addEventListener("click",doCheck);
+  [$("stTok"),$("stPh")].forEach(function(i){i.addEventListener("keydown",function(e){if(e.key==="Enter")doCheck()})});
+}
+
+
+/* promise, repair times, spares, areas (content.js) */
+(C.promise||[]).forEach(function(t){$("promiseList").appendChild(el("div","pcard",t))});
+if(C.warranty){var wl=$("warrantyLine");wl.hidden=false;wl.textContent=C.warranty}
+if(C.repairTimes&&C.repairTimes.length){var rt=$("rtList");rt.hidden=false;rt.appendChild(el("b",null,"Typical repair times"));
+  C.repairTimes.forEach(function(x){var d=el("div");d.appendChild(el("span",null,x.item));d.appendChild(el("b",null,x.time));rt.appendChild(d)})}
+if(C.areas&&C.areas.length)$("areasDd").textContent=C.areas.join(", ");
+if(C.spares&&C.spares.length){
+  $("spares").hidden=false;
+  C.spares.forEach(function(x){
+    var c=el("div","spare");
+    if(x.image){var im=el("img");im.src=x.image;im.alt=x.name;im.loading="lazy";c.appendChild(im)}
+    c.appendChild(el("b",null,x.name));if(x.note)c.appendChild(el("small",null,x.note));
+    var a=el("a","btn gold","Ask for price");
+    a.href="https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent("Hi CVP Service Centre, I would like the price and availability of: "+x.name);
+    a.target="_blank";a.rel="noopener";a.addEventListener("click",function(){track("spares_price_click",{item:x.name})});
+    c.appendChild(a);$("spareList").appendChild(c)});
 }
 
 /* static Google rating line + "Read more" on long testimonials */
