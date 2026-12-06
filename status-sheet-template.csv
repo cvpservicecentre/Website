@@ -1,0 +1,4 @@
+token,last4,status,note
+CVP-1001,4321,Received,We have received your device
+CVP-1002,7788,In repair,Waiting for the part to arrive
+CVP-1003,2468,Ready,Please collect between 9 AM and 9 PM

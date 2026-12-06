@@ -1,0 +1,23 @@
+CVP Service Centre: WhatsApp Business quick replies
+(Save each as a quick reply in WhatsApp Business > Tools > Quick replies. Replace the [brackets].)
+
+1. Device received
+Hi [Name], we have received your [device]. Your token is [CVP-0000]. You can check the status any time on our website: https://cvpservicecentre.vercel.app/#status
+
+2. Ready for pickup
+Hi [Name], your [device] is ready. Please collect it between 9 AM and 9 PM (Monday to Saturday, Sunday holiday). Token: [CVP-0000].
+
+3. Ask for a Google review (send right after pickup)
+Thank you for choosing CVP Service Centre, [Name]! If you are happy with our service, a short Google review would help us a lot: https://g.page/r/CTMmkhZZ9EXNEBM/review
+
+4. Follow-up after 3 months
+Hi [Name], this is CVP Service Centre. It has been a few months since we repaired your [device]. Is it working well? If you face any problem, message us and we will help.
+
+5. New enquiry reply
+Hello! Thanks for contacting CVP Service Centre (Laptop and Mobile Care). Please tell us your device brand and model and what the problem is. We will guide you.
+
+6. Home service
+Hi [Name], thanks for choosing our Premium Home Service. Please share your address or landmark and a convenient time. We will confirm the visit.
+
+7. Outside working hours
+Thanks for your message. We are open Monday to Saturday, 9 AM to 9 PM (Sunday holiday). We will reply when we open.

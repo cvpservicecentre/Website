@@ -1,0 +1,5 @@
+date,token,customer name,device,phone,issue,status,amount,note
+2026-12-01,CVP-1001,Sample Customer A,Vivo Y31,9876544321,Display replacement,Received,,We have received your device
+2026-12-01,CVP-1002,Sample Customer B,Dell laptop,9876547788,Keyboard replacement,In repair,,Waiting for the part to arrive
+2026-11-30,CVP-1003,Sample Customer C,HP laptop,9876542468,Battery replacement,Ready,,Please collect between 9 AM and 9 PM
+2026-11-29,CVP-1004,Sample Customer D,OPPO A78,9876541357,Charging port,Delivered,,
