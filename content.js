@@ -6,7 +6,7 @@
 window.SITE_CONTENT = {
 
   /* Offer banner at the very top. Leave "" to hide it. */
-  offer: "Free laptop health check this week. WhatsApp us to book",   // e.g. "Free laptop health check this week. WhatsApp us to book."
+  offer: "Free laptop health check this week. WhatsApp us to book.",   // e.g. "Free laptop health check this week. WhatsApp us to book."
 
   /* Opening hours (24-hour format). Leave hours: null to hide the Open/Closed badge.
      closedDay: 0 = Sunday, 1 = Monday ... 6 = Saturday. Use -1 if open all 7 days. */
@@ -22,6 +22,23 @@ window.SITE_CONTENT = {
   /* Google rating shown above the testimonials. Update the numbers from your Google listing now and then.
      Set googleSummary: null to hide it. */
   googleSummary: { rating: "5.0", total: 145 },
+
+  /* Starting prices. Add one line per service, e.g. { item: "Mobile display replacement", from: "Rs 1,200" }.
+     Leave the list empty [] to hide the section. Only publish prices you will honour. */
+  priceNote: "Final price after we check your device. No Fix, No Pay.",
+  prices: [
+    // { item: "Mobile display replacement", from: "Rs 0000" },
+    // { item: "Mobile battery replacement", from: "Rs 0000" },
+    // { item: "Laptop keyboard replacement", from: "Rs 0000" },
+    // { item: "Windows installation", from: "Rs 0000" },
+  ],
+
+  /* Brands you repair (shown as chips). Edit freely. Remove the ones you do not service. */
+  brands: ["Vivo", "OPPO", "iQOO", "Motorola", "POCO", "Redmi", "Dell", "HP", "ASUS" , "Apple" , "Acer" , "LG" , "Samsung" , "HMD" ],
+
+  /* Repair status check. Paste the "Publish to web" CSV link of your Google Sheet (see README).
+     Leave "" to hide the section. Keep names and phone numbers OUT of that sheet: use only token, status, note. */
+  statusSheetCsv: "",
 
   /* Customer testimonials.
      photo: put the image in images/testimonials/ (lowercase file names, forward slashes) and write the path. Use "" for no photo.
@@ -74,14 +91,14 @@ window.SITE_CONTENT = {
        If it shows a blank box or a login prompt for visitors, set it back to false. */
     profileEmbed: false,
     posts: [
-      { image: "images/instagram/post1.jpg", caption: "No Fix, No Pay. You pay only when we repair it.", likes: 0, url: "" },
-      { image: "images/instagram/post2.jpg", caption: "Premium home service: our technician comes to you.", likes: 0, url: "" },
-      { image: "images/instagram/post3.jpg", caption: "Laptop services: display, keyboard, battery, SSD/RAM upgrade and more.", likes: 0, url: "" },
-      { image: "images/instagram/post4.jpg", caption: "Mobile services: display, battery, charging port, FRP unlock and more.", likes: 0, url: "" },
-      { image: "images/instagram/post5.jpg", caption: "Desktop services: PC repair, upgrades, Windows install, virus removal.", likes: 0, url: "" },
-      { image: "images/instagram/post6.jpg", caption: "Spares for laptops and mobiles. Ask us for availability.", likes: 0, url: "" },
-      { image: "images/instagram/post7.jpg", caption: "Open Mon to Sat, 9 AM to 9 PM. Sunday holiday.", likes: 0, url: "" },
-      { image: "images/instagram/post8.jpg", caption: "What our customers say: 5 stars on Google.", likes: 0, url: "" }
+      { image: "images/instagram/post1.jpg", caption: "No Fix, No Pay. You pay only when we repair it.", likes: 123, url: "" },
+      { image: "images/instagram/post2.jpg", caption: "Premium home service: our technician comes to you.", likes: 21, url: "" },
+      { image: "images/instagram/post3.jpg", caption: "Laptop services: display, keyboard, battery, SSD/RAM upgrade and more.", likes: 55, url: "" },
+      { image: "images/instagram/post4.jpg", caption: "Mobile services: display, battery, charging port, FRP unlock and more.", likes: 65, url: "" },
+      { image: "images/instagram/post5.jpg", caption: "Desktop services: PC repair, upgrades, Windows install, virus removal.", likes: 100, url: "" },
+      { image: "images/instagram/post6.jpg", caption: "Spares for laptops and mobiles. Ask us for availability.", likes: 99, url: "" },
+      { image: "images/instagram/post7.jpg", caption: "Open Mon to Sat, 9 AM to 9 PM. Sunday holiday.", likes: 72, url: "" },
+      { image: "images/instagram/post8.jpg", caption: "What our customers say: 5 stars on Google.", likes: 42, url: "" }
     ]
   }
 };
