@@ -73,7 +73,10 @@ window.SITE_CONTENT = {
     /* Try Instagram's own profile embed (free, updates by itself). Set true to test it.
        If it shows a blank box or a login prompt for visitors, set it back to false. */
     profileEmbed: true,
-    
+    posts: [
+      { image: "", caption: "Sample post. Add your best repair photo here.", likes: 0, url: "", sample: true },
+      { image: "", caption: "Sample post. Before and after photos work well.", likes: 0, url: "", sample: true },
+      { image: "", caption: "Sample post. Show new stock or offers.", likes: 0, url: "", sample: true }
     ]
   }
 };
