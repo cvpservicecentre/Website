@@ -60,3 +60,8 @@ Import the GitHub repo in Vercel, Framework "Other", leave build settings empty,
 2. In `index.html` find `web3formsKey:""` (settings block near the bottom) and paste the key between the quotes.
 3. Commit to GitHub, wait for Vercel to redeploy, submit one test request, then check Gmail inbox and Spam.
 If `web3formsKey` is left empty the form falls back to FormSubmit, which needs a one-time activation email.
+
+## Prices, brands, repair status (all in content.js)
+- **Prices:** fill `prices` and the section appears. Empty list hides it.
+- **Brands:** edit `brands`. Keep only brands you really repair.
+- **Repair status:** (1) Google Sheets: new sheet, columns `token, status, note` (see status-sheet-template.csv). (2) File > Share > Publish to web > choose the sheet and "Comma-separated values (.csv)" > Publish, copy the link. (3) Paste it into `statusSheetCsv` in content.js. (4) Give each customer a token like CVP-1042 on the slip, and update the status column as the repair moves. Updates can take a few minutes to show. Never put names or phone numbers in this sheet, because anyone with the link can read it.
