@@ -21,7 +21,7 @@ window.SITE_CONTENT = {
 
   /* Google rating shown above the testimonials. Update the numbers from your Google listing now and then.
      Set googleSummary: null to hide it. */
-  googleSummary: { rating: "5.0", total: 145 },
+  googleSummary: { rating: "5.0", total: 154 },
 
   /* Starting prices. Add one line per service, e.g. { item: "Mobile display replacement", from: "Rs 1,200" }.
      Leave the list empty [] to hide the section. Only publish prices you will honour. */
@@ -39,6 +39,36 @@ window.SITE_CONTENT = {
   /* Repair status check. Paste the "Publish to web" CSV link of your Google Sheet (see README).
      Leave "" to hide the section. Keep names and phone numbers OUT of that sheet: use only token, status, note. */
   statusSheetCsv: "",
+ /* Repair status check. Customers enter token + phone number. The published sheet has 4 columns:
+     token, last4, status, note  (last4 = last 4 digits of the phone, nothing else). See OWNER-GUIDE.md.
+     statusDemo: true shows sample data (try CVP-1001 and 4321). Set it to false once statusSheetCsv is filled. */
+  statusDemo: true,
+  statusSheetCsv: "",
+
+  /* OUR PROMISE box. Only keep lines that you really stand by. */
+  promise: [
+    "No Fix, No Pay: if we cannot repair your device, you do not pay for the repair.",
+    "We check your device and explain the problem and the cost before we start.",
+    "Genuine parts for displays, batteries, chargers and other replacements."
+  ],
+  /* Warranty line, shown under the promise box. Leave "" to hide. Example: "3-month warranty on display replacement." */
+  warranty: "",
+  /* Typical repair times, e.g. { item: "Most mobile screens", time: "Same day" }. Leave [] to hide. */
+  repairTimes: [
+    // { item: "Most mobile screens", time: "Same day" },
+  ],
+  /* Areas you serve (shown in the Visit section). Add only places you really serve. */
+  areas: ["Anakapalle"],
+  /* Spares and accessories catalogue. image is optional (e.g. "images/spares/battery.jpg"). Leave [] to hide. */
+  spares: [
+    { name: "Laptop batteries", image: "", note: "" },
+    { name: "Laptop chargers / adapters", image: "", note: "" },
+    { name: "Laptop screens", image: "", note: "" },
+    { name: "Laptop keyboards", image: "", note: "" },
+    { name: "SSD and RAM", image: "", note: "" },
+    { name: "Mobile screens", image: "", note: "" },
+    { name: "Mobile batteries", image: "", note: "" }
+  ],
 
   /* Customer testimonials.
      photo: put the image in images/testimonials/ (lowercase file names, forward slashes) and write the path. Use "" for no photo.
