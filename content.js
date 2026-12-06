@@ -6,7 +6,7 @@
 window.SITE_CONTENT = {
 
   /* Offer banner at the very top. Leave "" to hide it. */
-  offer: "",   // e.g. "Free laptop health check this week. WhatsApp us to book."
+  offer: "Free laptop health check this week. WhatsApp us to book",   // e.g. "Free laptop health check this week. WhatsApp us to book."
 
   /* Opening hours (24-hour format). Leave hours: null to hide the Open/Closed badge.
      closedDay: 0 = Sunday, 1 = Monday ... 6 = Saturday. Use -1 if open all 7 days. */
@@ -14,7 +14,7 @@ window.SITE_CONTENT = {
 
   /* Extra pictures in the top slider (next to "No Fix, No Pay").
      Save the picture in images/hero/ and add a line. Set heroShuffle: true to randomise the order. */
-  heroShuffle: false,
+  heroShuffle: true,
   heroSlides: [
     // { image: "images/hero/shop-front.jpg", caption: "Visit us beside Venkateswara Theatre" },
   ],
@@ -72,7 +72,7 @@ window.SITE_CONTENT = {
     username: "cvp_service_centre",
     /* Try Instagram's own profile embed (free, updates by itself). Set true to test it.
        If it shows a blank box or a login prompt for visitors, set it back to false. */
-    profileEmbed: false,
+    profileEmbed: true,
     posts: [
       { image: "images/instagram/post1.jpg", caption: "No Fix, No Pay. You pay only when we repair it.", likes: 0, url: "" },
       { image: "images/instagram/post2.jpg", caption: "Premium home service: our technician comes to you.", likes: 0, url: "" },
