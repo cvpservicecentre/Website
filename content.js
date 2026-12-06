@@ -72,7 +72,7 @@ window.SITE_CONTENT = {
     username: "cvp_service_centre",
     /* Try Instagram's own profile embed (free, updates by itself). Set true to test it.
        If it shows a blank box or a login prompt for visitors, set it back to false. */
-    profileEmbed: true,
+    profileEmbed: false,
     posts: [
       { image: "images/instagram/post1.jpg", caption: "No Fix, No Pay. You pay only when we repair it.", likes: 0, url: "" },
       { image: "images/instagram/post2.jpg", caption: "Premium home service: our technician comes to you.", likes: 0, url: "" },
