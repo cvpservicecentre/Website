@@ -14,7 +14,7 @@ window.SITE_CONTENT = {
 
   /* Extra pictures in the top slider (next to "No Fix, No Pay").
      Save the picture in images/hero/ and add a line. Set heroShuffle: true to randomise the order. */
-  heroShuffle: true,
+  heroShuffle: false,
   heroSlides: [
     // { image: "images/hero/shop-front.jpg", caption: "Visit us beside Venkateswara Theatre" },
   ],
@@ -72,16 +72,16 @@ window.SITE_CONTENT = {
     username: "cvp_service_centre",
     /* Try Instagram's own profile embed (free, updates by itself). Set true to test it.
        If it shows a blank box or a login prompt for visitors, set it back to false. */
-    profileEmbed: true,
+    profileEmbed: false,
     posts: [
-      { image: "images/instagram/post1.jpg", caption: "No Fix, No Pay. You pay only when we repair it.", likes: 55, url: "" },
-      { image: "images/instagram/post2.jpg", caption: "Premium home service: our technician comes to you.", likes: 100, url: "" },
-      { image: "images/instagram/post3.jpg", caption: "Laptop services: display, keyboard, battery, SSD/RAM upgrade and more.", likes: 20, url: "" },
-      { image: "images/instagram/post4.jpg", caption: "Mobile services: display, battery, charging port, FRP unlock and more.", likes: 123, url: "" },
-      { image: "images/instagram/post5.jpg", caption: "Desktop services: PC repair, upgrades, Windows install, virus removal.", likes: 28, url: "" },
-      { image: "images/instagram/post6.jpg", caption: "Spares for laptops and mobiles. Ask us for availability.", likes: 28, url: "" },
-      { image: "images/instagram/post7.jpg", caption: "Open Mon to Sat, 9 AM to 9 PM. Sunday holiday.", likes: 28, url: "" },
-      { image: "images/instagram/post8.jpg", caption: "What our customers say: 5 stars on Google.", likes: 122, url: "" }
+      { image: "images/instagram/post1.jpg", caption: "No Fix, No Pay. You pay only when we repair it.", likes: 0, url: "" },
+      { image: "images/instagram/post2.jpg", caption: "Premium home service: our technician comes to you.", likes: 0, url: "" },
+      { image: "images/instagram/post3.jpg", caption: "Laptop services: display, keyboard, battery, SSD/RAM upgrade and more.", likes: 0, url: "" },
+      { image: "images/instagram/post4.jpg", caption: "Mobile services: display, battery, charging port, FRP unlock and more.", likes: 0, url: "" },
+      { image: "images/instagram/post5.jpg", caption: "Desktop services: PC repair, upgrades, Windows install, virus removal.", likes: 0, url: "" },
+      { image: "images/instagram/post6.jpg", caption: "Spares for laptops and mobiles. Ask us for availability.", likes: 0, url: "" },
+      { image: "images/instagram/post7.jpg", caption: "Open Mon to Sat, 9 AM to 9 PM. Sunday holiday.", likes: 0, url: "" },
+      { image: "images/instagram/post8.jpg", caption: "What our customers say: 5 stars on Google.", likes: 0, url: "" }
     ]
   }
 };
