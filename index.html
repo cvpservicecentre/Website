@@ -277,6 +277,8 @@ footer .dev a{font-weight:700;text-decoration:none;border-bottom:1px solid var(-
   <div class="car"><button class="nav prev" type="button" aria-label="Previous">‹</button>
     <div class="track" id="iTrack" tabindex="0" aria-label="Instagram posts"></div>
     <button class="nav next" type="button" aria-label="Next">›</button></div>
+  <!-- OPTIONAL: paste a free Instagram feed widget snippet (Behold, LightWidget, SnapWidget...) on the next line. It updates by itself. -->
+  <div id="igWidget" style="margin-top:20px"></div>
   <p style="margin-top:14px"><a class="btn gold" id="igBtn" href="#" target="_blank" rel="noopener">Follow us on Instagram</a></p>
 </div></section>
 
@@ -435,6 +437,7 @@ $("rev2").href=CFG.reviewLink||CFG.mapsLink;
 });
 var ig=C.instagram||{},igUrl="https://instagram.com/"+(ig.username||"cvp_service_centre");
 $("igLink").href=igUrl;$("igLink").textContent="@"+(ig.username||"cvp_service_centre");$("igBtn").href=igUrl;
+if(ig.profileEmbed){var fr=document.createElement("iframe");fr.src=igUrl+"/embed";fr.title="Instagram feed";fr.loading="lazy";fr.style.cssText="border:0;width:100%;max-width:540px;height:620px;background:#fff;border-radius:12px;display:block;margin:0 auto";$("igWidget").appendChild(fr)}
 (ig.posts||[]).forEach(function(p){
   var a=el("a","ig");a.href=p.url||igUrl;a.target="_blank";a.rel="noopener";
   var top=el("div","igtop");top.appendChild(el("i"));top.appendChild(el("span",null,ig.username||""));a.appendChild(top);
